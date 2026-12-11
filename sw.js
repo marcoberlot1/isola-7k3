@@ -1,5 +1,5 @@
-// Whisker Isle offline support. Version 4b2f230f7a
-const CACHE = 'whisker-4b2f230f7a';
+// Whisker Isle offline support. Version 3ed4f8ad01
+const CACHE = 'whisker-3ed4f8ad01';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
